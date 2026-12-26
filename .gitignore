@@ -1,0 +1,13 @@
+.env
+.env.*
+.visits/
+*.db
+*.db-*
+*.sqlite*
+*.key
+*.pem
+*.log
+node_modules/
+build/
+.DS_Store
+Thumbs.db

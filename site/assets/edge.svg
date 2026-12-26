@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="26">
+  <filter id="fade" filterUnits="userSpaceOnUse" x="0" y="0" width="1280" height="26">
+    <feTurbulence type="fractalNoise" baseFrequency=".027 .23" numOctaves="4" stitchTiles="stitch" seed="11" result="smoke"/>
+    <feTurbulence type="fractalNoise" baseFrequency=".48" numOctaves="3" stitchTiles="stitch" seed="42" result="dust"/>
+    <feBlend in="dust" in2="smoke" mode="multiply"/>
+    <feDisplacementMap in="SourceGraphic" scale="32" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <g filter="url(#fade)" fill="#171719">
+    <rect x="-40" y="-15" width="1360" height="22"/>
+    <path opacity=".4" d="M-5 6h1290v4L940 9 823 12 749 10 415 9 338 11 312 8 161 10 0 9Z"/>
+  </g>
+</svg>

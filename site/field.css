@@ -1,0 +1,278 @@
+/* Printed surface treatment. Geometry stays in studio.css and motion.css. */
+:root{
+ color-scheme:light;
+ --ink:#1a1a1c;--text:#313135;--muted:#58595a;--accent:#1d1d20;
+ --tint:#0001;--raised:#18181b14;--deep:#d4d3cf;--paper:#e2e1dcf5;--panel:#dad9d5;--line:#24242940;
+ --type:"Agency FB","Bahnschrift Condensed","Arial Narrow",sans-serif;
+ --grain:url("./assets/grit.svg");
+ --black:#212123;--light:#eeede8;--rust:#9f2d24;
+}
+*{scrollbar-color:#5555 transparent}
+button,select,dialog,.segment button,.paper,dl,.segment,.stepper,kbd,.tools .paper,.quick button,#toast,#muscleName,#flexion,#key span:before{border-radius:0}
+button:hover,button:active:not(:disabled),#fold:hover{background:var(--raised);color:#080808}
+:focus-visible,label:has(input:focus-visible){outline-color:var(--rust)}
+/* Charcoal band and condensed chapter tabs */
+header{
+ color:var(--light);background:linear-gradient(100deg,#111416ec,#1b1b1bfa 54%,#141415f2),url("./assets/ridgeline.webp") center 84%/cover;
+ border:0;isolation:isolate;z-index:4
+}
+header:after{content:"";position:absolute;pointer-events:none;inset:auto 0 -16px;height:26px;background:url("./assets/edge.svg") left bottom repeat-x;z-index:-1}
+header:before{content:"";position:absolute;inset:0;pointer-events:none;background:var(--grain);opacity:.25;z-index:-1}
+
+h1{letter-spacing:.13em}
+.modes{gap:clamp(6px,1vw,20px)}
+.modes button,#help{color:#c7c6c1}
+.modes button{font-size:16px;letter-spacing:.07em;padding:0 13px}
+.modes button[data-joint]:before{content:"";position:absolute;left:calc(-1 * clamp(3px,.5vw,10px));height:19px;border-left:1px solid #eee8}
+.modes button:hover,#help:hover,.modes button[aria-pressed=true]{color:#fff}
+.modes button[aria-pressed=true]:after{bottom:10%;height:5px;background:var(--light);mask:url("./assets/ink.svg") center/100% 100%;border-radius:0}
+.modes .cycle{height:27px;min-width:24px;padding:0;font:700 16px var(--type);color:#161617;background:#cccac5;clip-path:polygon(0 16%,50% 5%,100% 16%,100% 87%,0 87%)}
+.modes .cycle:hover{color:black;background:white}
+#save{color:var(--ink)}
+#save:hover{background:var(--light);border-color:var(--ink)}
+#save:active{background:var(--black);color:var(--light)}
+#help .icon{color:#dad5ca}
+#sidebar{background:linear-gradient(#dedddaed,#dad9d5f0),var(--grain),var(--panel)}
+#sidebar h2,.control-head b{font-weight:700;letter-spacing:.08em}
+#sidebar h2,.control-head b{font-size:16px}
+.segment{border:0;border-radius:0;padding:2px;background:#21212610}
+.segment button[aria-pressed=true],
+#views button[aria-pressed=true],.tools button[aria-pressed=true],#motionUI button[aria-pressed=true],#regions button[aria-pressed=true],
+#play,#info div button:last-child{
+ color:var(--light);background:linear-gradient(#1c1c1eea,#1c1c1ef0),var(--grain);border-color:var(--black);box-shadow:none
+}
+#regions img{filter:brightness(.5) grayscale(1);opacity:.82}
+#regions button[aria-pressed=true] img{filter:brightness(5) grayscale(1);opacity:1}
+#regions button[aria-pressed=true]:after{border:solid var(--light);border-width:1.5px 1.5px 0 0;border-radius:0;transform:rotate(45deg);box-shadow:none;background:none}
+#regions button:not([aria-pressed=true]):hover{border-color:#28282a}
+#regions button{background-color:#17171a08}
+#stage{background:radial-gradient(ellipse closest-side at 50% 43%,#eeede9,#dfdeda 106%)}
+#stage:after{content:"";position:absolute;inset:0;pointer-events:none;background:url("./assets/atlas-paper.webp") 0 0/100% 100%;opacity:.18;mix-blend-mode:multiply;mask-image:linear-gradient(90deg,#000,transparent 46%);z-index:0}
+#model,#lines,#shadow,#labels,#trace{z-index:1}
+#handle{z-index:2}
+#stage{isolation:isolate}
+#stage.grid:before{background-image:linear-gradient(#2d2b300e 1px,transparent 1px),linear-gradient(90deg,#2d2b300e 1px,transparent 1px);background-size:42px 42px}
+#shadow{background:radial-gradient(ellipse,#201e1b49,transparent 70%)}
+#lines path{stroke:#363537a6}
+#lines circle{fill:#9b6c26;stroke:#fffcf4}
+#lines .red{fill:#ad3827}
+#lines .deep path{stroke-dasharray:4 4}
+#lines .deep circle{fill:none;stroke:#a06a21;stroke-width:2}
+.label:disabled{opacity:1;pointer-events:none}
+#lines g.active path{stroke:var(--rust)}
+.label,.label:is(:hover,:active:not(:disabled),:focus-visible){background:none;box-shadow:none}
+.label{font-weight:650;transition:none}
+#labels .label,#labels .label:is(:hover,:focus-visible,:active,:disabled),#muscleName{
+ color:#000;text-shadow:0 0 2px #fff,0 0 4px #fffc;
+ -webkit-text-stroke:2px #ffffffb3;paint-order:stroke fill
+}
+.label:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:3px}
+#lines .on-muscle:not(.active) path{stroke:#fff9ebc9}
+.paper,dialog{border:1px solid #22222645;box-shadow:none}
+.quick button,.quick button:hover,kbd,#query{color:var(--text)}
+.quick button:hover{border-color:var(--ink);background:var(--light)}
+kbd{border-color:#26262a66}
+#cube button{background:#333335;border-radius:0;border-color:#c6c6c4}
+#cube button:nth-child(2),#cube button:nth-child(4){background:#252527}
+#cube button:nth-child(5){background:#68686a}
+#cube button:hover{background:#151516;color:white}
+#info,dialog{background:#e6e5e1;box-shadow:0 12px 50px #10101126;border-top:4px solid var(--ink)}
+#info div button,.stepper button,.knee-step button,#speed{background:#22222617}
+#studyPart,#kind{color:var(--rust)}
+#query::placeholder{color:var(--muted)}
+#toast{color:var(--light);background:var(--black)}
+.in-motion{--track:#a6a5a2}
+.metrics output{font:700 31px/1 var(--type)}
+#upward,#basis{color:var(--rust)}
+select{background:#e5e4df;border-color:var(--line)}
+#speed:hover,.stepper button:hover,.knee-step button:hover{background:#2222262b}
+input[type=range]::-webkit-slider-thumb{border-radius:0;width:9px}
+#play:hover,.tools button[aria-pressed=true]:hover,#info div button:last-child:hover{background:#47474a}
+#play{border-radius:0}
+#ticks button:hover{background:#161618;color:white}
+#key span:first-child:before{background:#bf5234}
+#key span:nth-child(2):before{background:#43838b}
+#key span:nth-child(3):before{background:#b28435}
+@media(max-width:1050px){
+ .modes button{padding-inline:9px;font-size:14px;gap:6px}
+
+}
+@media(max-width:870px){
+ .modes .cycle{display:none}
+
+}
+@media(max-width:660px){
+ .modes button{font-size:13px;padding-inline:4px}
+ .modes button[data-joint]:before{display:none}
+ .modes button[aria-pressed=true]:after{bottom:0}
+ .label{font-weight:600}
+ #stage:after{opacity:.12}
+ #sidebar h2{font-size:14px}
+}
+#trace,#handle,#lines,#labels,#shadow{opacity:var(--reveal,1)}
+.travelling.in-motion #model{
+ --clearance:calc((1 - var(--reveal)) * 220px);
+ mask-image:linear-gradient(to bottom,transparent calc(var(--fade-top) - var(--clearance)),#000 calc(var(--fade-top) + 32px - var(--clearance)),#000 calc(var(--fade-end) + var(--clearance)),transparent calc(var(--fade-end) + 33px + var(--clearance)))
+}
+.travelling :is(#labels,#trace,#handle){pointer-events:none}
+.travelling :is(#trace,#handle){opacity:0}
+.travelling :is(#control,#browse){animation:enter .55s ease-out both}
+.travelling :is(#motionUI,#views,#save,#key){opacity:var(--chrome,0)}
+@keyframes enter{from{opacity:0;translate:0 9px}to{opacity:1;translate:0 0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+.render-choice{display:flex;align-items:center;gap:10px;margin-top:8px}
+.render-choice>span{font-size:13px;font-weight:700;letter-spacing:.08em}
+.render-choice .segment{margin:0;flex:1}
+.render-choice .segment button{height:27px;font-size:13px}
+.render-choice button[aria-pressed=false]:hover{background:var(--raised);color:var(--ink)}
+.settings .segment button{min-width:0;padding:0 1px}
+@container(max-width:400px){
+ #views{left:var(--edge);transform:none}
+}
+#key span:before{border:1px solid #31292644}
+body:has([data-render="line"][aria-pressed=true]) #key span:nth-child(1):before{background:#f6926f}
+body:has([data-render="line"][aria-pressed=true]) #key span:nth-child(2):before{background:#81cbd0}
+body:has([data-render="line"][aria-pressed=true]) #key span:nth-child(3):before{background:#f5ce83}
+#tissueInfo{position:absolute;left:var(--edge);top:calc(var(--edge) + 50px);width:min(250px,calc(100% - 24px));padding:8px 10px;font-size:13px;color:var(--text)}
+.tissue-title{display:flex;align-items:center;justify-content:space-between}
+#clearTissue{width:26px;height:26px}
+#tissueInfo #attachment{text-align:left;line-height:1.55}
+#tissueInfo #pathStudy{flex-wrap:wrap;margin:4px 0}
+#tissueInfo #pathStudy svg{width:56px}
+#tissueInfo:not([hidden])~#key{display:none}
+@container(max-width:745px){
+ #tissueInfo{top:52px;left:12px;max-height:135px;overflow:auto}
+}
+@media(max-height:740px){
+ .render-choice{margin-top:5px}
+ .render-choice .segment button{height:25px;font-size:12px}
+}
+
+/* Forearm rotation */
+[data-motion="wrist"] #control > :is(.metrics,#clavicleAngles,.roll-block,hr){display:none}
+.rotation-value{display:flex;align-items:center;justify-content:center;gap:14px;padding-top:14px;margin-top:12px;border-top:1px solid var(--line)}
+.rotation-value b{font-size:14px;letter-spacing:.06em}
+.rotation-value output{font:700 32px/1 var(--type);color:var(--rust);font-variant-numeric:tabular-nums}
+#rotationDial{display:block;width:min(100%,clamp(175px,calc(100dvh - 575px),240px));margin:6px auto;cursor:grab;touch-action:none}
+#rotationDial:active{cursor:grabbing}
+#rotation{width:48px;height:29px;font-size:16px}
+.rotator-list{display:grid;grid-template-columns:auto 1fr 1fr;gap:5px;align-items:center;margin-top:14px;padding-top:13px;border-top:1px solid var(--line);font-size:12px}
+.rotator-list span{color:var(--muted);margin-right:5px}
+.rotator-list button{padding:5px 2px;background:#2424290d;border:1px solid var(--line)}
+.rotator-list button:hover{border-color:var(--rust)}
+.rotator-list button[aria-pressed=true]{background:var(--black);color:var(--light)}
+#wristHint{color:var(--muted);font-size:12px;line-height:1.7;margin-top:11px}
+[data-motion="wrist"] #ticks button:first-child{transform:translateX(-12%)}
+[data-motion="wrist"] #ticks button:last-child{transform:translateX(-88%)}
+@media(max-height:780px){
+ .rotation-value,.rotator-list{padding-top:7px;margin-top:8px}
+ #rotationDial{margin:2px auto}
+}
+@media(max-width:1120px){
+ .modes button{font-size:14px;padding-inline:7px;gap:5px}
+}
+@media(max-width:960px){
+ .modes button{padding-inline:5px;letter-spacing:0}
+ .modes .cycle{display:none}
+}
+@media(max-width:840px) and (min-width:661px),(max-width:425px){
+ .modes .icon{display:none}
+}
+@media(max-width:660px){
+ .modes button{font-size:13px;padding-inline:3px}
+}
+@media(max-width:360px){
+ [data-motion="wrist"] #sequence{display:none}
+}
+
+.label.detailed{font-size:14px;line-height:1.35;letter-spacing:.02em}
+#inFrame{font-size:12px;letter-spacing:0;padding:0 10px;font-variant-numeric:tabular-nums}
+#limbSide{gap:7px;font-weight:600}
+#limbSide .icon{color:var(--rust);stroke-width:2}
+@container(max-width:660px){
+ #limbSide{padding-inline:9px;gap:5px}
+ #limbSide:not([hidden])~#inFrame{position:absolute;top:calc(100% + 6px);left:0;height:31px}
+}
+@container(max-width:370px){
+ html:lang(en) #limbSide{font-size:11px;padding-inline:4px;gap:3px}
+ html:lang(en) #limbSide .icon{width:14px}
+}
+@container(max-width:560px){
+ .label.detailed{font-size:12px;letter-spacing:0}
+ #inFrame{padding:0 6px}
+}
+@media(max-width:800px),(max-height:580px){
+ .label.detailed{font-size:12px;letter-spacing:0}
+}
+#wristReadout{display:none}
+.folded[data-motion="wrist"] #wristReadout{display:block;position:absolute;top:-29px;left:0;padding:2px 7px;color:var(--rust);background:var(--paper);font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;pointer-events:none}
+
+/* The language control stays visible when the sidebar folds. */
+#language{display:flex;border:1px solid #ffffff50;align-items:stretch;padding:2px;gap:1px}
+#language button{height:29px;width:33px;padding:0;color:#dddcd7;font-weight:600;line-height:1}
+#language button[lang="en"]{font:700 12px Arial,sans-serif;letter-spacing:.03em}
+#language button:hover{background:#ffffff21;color:white}
+#language button[aria-pressed=true]{background:var(--light);color:var(--black)}
+#language button:focus-visible{outline-offset:2px}
+.brand,h1,.actions{flex:none;white-space:nowrap}
+@media(min-width:661px){
+ header{display:grid;grid-template-columns:1fr max-content 1fr}
+ header .modes{position:static;transform:none}
+ .actions{justify-self:end}
+}
+html:lang(en) h1{letter-spacing:.01em;font-size:18px}
+html:lang(en) .modes button,html:lang(en) #sidebar :is(h2,button,.control-head b){letter-spacing:0}
+html:lang(en) .label{font:bold 14px/1.2 Arial,sans-serif;letter-spacing:0;white-space:pre;text-align:left}
+html:lang(en) .label.west{text-align:right}
+html:lang(en) .rotator-list{align-items:stretch;grid-template-columns:auto repeat(2,minmax(0,1fr))}
+html:lang(en) .rotator-list span{align-self:center;margin-right:0}
+html:lang(en) .rotator-list button{white-space:normal;line-height:1.2;min-height:40px}
+html:lang(en) #clavicleAngles span{display:grid;text-align:center;flex:1;gap:2px}
+html:lang(en) .metrics span{font-size:11px;text-align:center}
+html:lang(en) #guide dl{grid-template-columns:minmax(76px,23%) 1fr;line-height:1.55}
+html:lang(en) #guide p{line-height:1.6}
+html:lang(en) #results button,html:lang(en) #info,html:lang(en) #tissueInfo{overflow-wrap:anywhere}
+html:lang(en) #muscleName{max-width:min(310px,90%)}
+@media(max-width:1050px){
+ .actions{gap:8px}
+ #help span{display:none}
+}
+@media(max-width:960px){
+ html:lang(en) h1{font-size:16px}
+}
+@media(max-width:900px) and (min-width:661px),(max-width:450px){
+ .modes .icon{display:none}
+}
+@media(max-width:800px),(max-height:580px){
+ html:lang(en) .label{font-size:12px}
+ #language button{height:26px;width:30px}
+}
+@container(max-width:649px){
+ html:lang(en) .label{font-size:12px}
+}
+@container(max-width:1150px){
+ html:lang(en) #tips{display:none}
+}
+@container(max-width:495px){
+ html:lang(en) #views button{font-size:11px}
+ html:lang(en) #sequence{display:none}
+}
+@media(max-width:500px){
+ html:lang(en) #results button{flex-direction:column;align-items:flex-start;gap:3px}
+ html:lang(en) #results button>small{white-space:normal}
+}
+@media(max-width:740px) and (min-width:661px),(max-width:380px){
+ header{padding-inline:9px}
+ .actions{gap:4px}
+ html:lang(en) h1{font-size:14px}
+ .brand img{width:28px}
+ .modes{gap:2px}
+ .modes button{padding-inline:3px}
+ #help{padding-inline:7px}
+}
+@media(max-width:345px){
+ .brand{gap:4px}
+ html:lang(en) h1{font-size:13px}
+ .modes button{font-size:12px}
+}

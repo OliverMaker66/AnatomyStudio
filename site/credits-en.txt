@@ -1,0 +1,133 @@
+Anatomy Studio
+Model and illustration credits
+
+Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0
+Gauthier Kervyn (design, 3D, anatomy)
+https://github.com/Z-Anatomy/Models-of-human-anatomy
+https://creativecommons.org/licenses/by-sa/4.0/
+
+BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan
+Kousaku Okubo (original model)
+https://dbarchive.biosciencedbc.jp/en/bodyparts3d/
+https://creativecommons.org/licenses/by-sa/2.1/jp/
+
+The upstream project also cites the University of Dundee, CAHID, for
+Cranial Nerves and Foramina (CC BY 4.0).
+https://creativecommons.org/licenses/by/4.0/
+
+The adult male skeleton, muscles, selected cartilage and tendons were extracted from Z-Anatomy’s Startup.blend.
+Changes include mesh simplification, cutaways, vertex quantization, baked ambient occlusion, recoloring, procedural textures and regional grouping.
+Muscle surface occlusion was resampled for the registered standing, shoulder and knee poses. Local shading was smoothed along the subdivisions of trapezius and deltoid.
+Arm elevation includes corrections to the relative motion of pectoralis major, its tendon and the anterior shoulder. Sitting adjusts the course of the gluteal muscles, iliotibial tract, sartorius and proximal hamstrings and constrains the buttocks against the cushion.
+Some fascia was omitted and parts of the oblique aponeuroses were cut away in front of rectus abdominis. Regional views adjust the spacing between limbs.
+The model, rendered thumbnails and exported images are shared under CC BY-SA 4.0. Include attribution, sources, license and a description of changes when sharing.
+Fiber texture is illustrative. This atlas is for art study. Names and label positions have not undergone medical review.
+
+Shoulder surface contact
+assets/shoulder-surface.bin is adapted from the Z-Anatomy / BodyParts3D meshes above under CC BY-SA 4.0. The baked displacements adjust sliding, contact and separation between muscle regions.
+
+Three.js r180 and OrbitControls
+https://threejs.org/
+MIT license, see ./vendor/THREE-LICENSE.txt
+
+Knee and shoulder muscle sliding
+assets/glide-knee.bin, assets/knee-flexors.bin and assets/glide-shoulder.bin are adapted from the Z-Anatomy / BodyParts3D meshes above and shared under CC BY-SA 4.0.
+Offline corrections adjust the paths of six knee flexor components and the sliding of the posterior edge of the iliotibial tract while preserving the attachment regions. Offline processing uses libigl for local shape preservation and surface distances. The corrections to the active stress simulation account for nearby surfaces, volume, bone contact and face orientation.
+https://libigl.github.io/python-bindings/
+
+Knee capsule and deep fascia
+assets/knee-layers.bin adapts the same Z-Anatomy / BodyParts3D atlas under CC BY-SA 4.0. The outer fibrous capsule is reconstructed from its borders and bone surfaces, omitting intra-articular synovial reflections. Regional portions of fascia lata, crural fascia and popliteal fascia are shown translucently. Motion and attachments are illustrative approximations.
+assets/knee-coupled.bin adapts the same Z-Anatomy / BodyParts3D geometry under CC BY-SA 4.0. It stores surface displacements from a coupled contact solve for muscles, tendons, the iliotibial tract, the capsule and deep fascia.
+https://pmc.ncbi.nlm.nih.gov/articles/PMC8834464/
+https://journals.sagepub.com/doi/10.1177/2325967118799970
+
+Wrist rotation
+assets/wrist-fields.bin and wrist-fields.js are derived from the above Z-Anatomy / BodyParts3D ulna and radius and shared under CC BY-SA 4.0.
+assets/wrist-quadratus.bin adapts muscles and bones from the same atlas under CC BY-SA 4.0. Pronator quadratus uses an offline passive finite element solve. Six flexor parts follow a sliding correction on the palmar side. Other forearm deformations use rotation weights and corrections for bone distance, edge length and volume. The axis, attachments and material parameters are educational approximations.
+Offline geometry processing uses the Python bindings for libigl 2.6.3. The site distributes the baked deformation data.
+https://libigl.github.io/python-bindings/
+https://libigl.github.io/tutorial/#as-rigid-as-possible
+Proximal radioulnar joint and rotators
+https://www.ncbi.nlm.nih.gov/books/NBK551614/
+Forearm bones and muscle attachments
+https://www.ncbi.nlm.nih.gov/books/NBK545260/
+Anatomy and motion of the distal radioulnar joint
+https://pmc.ncbi.nlm.nih.gov/articles/PMC6032773/
+Forearm rotation kinematics
+https://pubmed.ncbi.nlm.nih.gov/36524290/
+
+Scapular motion
+Uses the skeleton above with custom motion constraints. Reference videos are excluded from the distribution.
+Ludewig et al. Motion of the Shoulder Complex During Multiplanar Humeral Elevation
+https://pmc.ncbi.nlm.nih.gov/articles/PMC2657311/
+Shoulder girdle curves use mean angles from group 11 of the SPARTACUS shoulder kinematics dataset
+https://github.com/Spartacus-shoulder-kinematics-dataset/shoulder-kinematics
+Aliaj et al. Beyond Euler/Cardan analysis: True glenohumeral axial rotation during arm elevation and rotation
+https://www.sciencedirect.com/science/article/pii/S0966636221001776
+assets/shoulder-contact.js contains contact samples and distance fields generated from the atlas meshes, under CC BY-SA 4.0.
+Stanford Medicine 25, Shoulder Exam
+https://stanfordmedicine25.stanford.edu/the25/shoulder.html
+
+Shoulder muscle layer
+assets/muscle-rig.bin and assets/muscle-rig.json are generated from Z-Anatomy including BodyParts3D. They contain attachment weights, bone surface corrections and distance fields under CC BY-SA 4.0.
+https://creativecommons.org/licenses/by-sa/4.0/
+Anatomy and function of the scapula, rotator cuff and periscapular muscles
+https://www.ncbi.nlm.nih.gov/books/NBK538319/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC6251069/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC6849087/
+https://pubmed.ncbi.nlm.nih.gov/30737019/
+
+Latissimus dorsi and the inferior scapular angle
+Paksoy et al. The latissimus dorsi creates a dynamic track for the inferior angle of the scapula during arm abduction in humans (2024)
+https://doi.org/10.1186/s13018-024-04659-2
+Deformation methods
+https://matthias-research.github.io/pages/publications/PBDTutorial2017-CourseNotes.pdf
+https://github.com/InteractiveComputerGraphics/PositionBasedDynamics
+https://www.sidefx.com/docs/houdini/muscles/overviewvellum
+
+Knee and shared atlas
+assets/knee-fields.bin, assets/knee-fields.json and assets/knee-track.js are derived from Z-Anatomy including BodyParts3D. They contain bone surface distance fields, local attachment corrections and estimated motion paths for this atlas, under CC BY-SA 4.0.
+https://creativecommons.org/licenses/by-sa/4.0/
+Unloaded tibiofemoral motion and patellofemoral biomechanics
+https://www.sciencedirect.com/science/article/abs/pii/S0021929007001066
+https://pmc.ncbi.nlm.nih.gov/articles/PMC5095937/
+
+Open-source simulation and computation
+OpenSim 4.6 runs offline during the build. The website reads the resulting total path lengths. OpenSim executables and .osim models are excluded from distribution.
+Seth et al. OpenSim: Simulating musculoskeletal dynamics and neuromuscular control to study human and animal movement (2018).
+https://doi.org/10.1371/journal.pcbi.1006223
+https://github.com/opensim-org/opensim-core
+https://pypi.org/project/opensim/4.6/
+assets/knee-paths.js was calculated from the right muscles crossing the knee in RajagopalLaiUhlrich2023.osim. Hip flexion was 90°, the ankle neutral, and knee flexion varied from 0° to 120°. The following references document the model authors and kinematic modifications.
+https://github.com/opensim-org/opensim-models/tree/master/Models/Rajagopal
+Rajagopal et al. (2016) https://doi.org/10.1109/TBME.2016.2586891
+Lai, Arnold and Wakeling (2017) https://doi.org/10.1007/s10439-017-1920-7
+Uhlrich et al. (2022) https://doi.org/10.1038/s41598-022-13386-9
+Quadriceps tendon anatomy and changes in gastrocnemius fascicle and tendon length
+https://www.ncbi.nlm.nih.gov/books/NBK513334/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC2290150/
+
+vendor/xpbd.js adapts the XPBD distance constraint from PositionBasedDynamics and adds two-sided strain bounds, fixed endpoints and pose resets. For the original MIT license see vendor/PositionBasedDynamics-LICENSE.txt.
+Copyright (c) 2015-present, PositionBasedDynamics contributors
+https://github.com/InteractiveComputerGraphics/PositionBasedDynamics/blob/master/PositionBasedDynamics/XPBD.cpp
+
+Fascicle directions and tendon transitions
+Surface textures follow the deforming mesh in standing-pose material coordinates. Fan-shaped, pennate and circular patterns are approximated by subdivision and location. Other long muscles use estimated geometric centerlines. Spacing, counts and angles are illustrative. The rendering texture does not enter the active stress calculation.
+
+Pectoralis major subdivisions and tendon arrangement
+https://pubmed.ncbi.nlm.nih.gov/19291757/
+Deltoid anatomy
+https://pmc.ncbi.nlm.nih.gov/articles/PMC3042752/
+Regional architecture of latissimus dorsi
+https://pmc.ncbi.nlm.nih.gov/articles/PMC3724205/
+Three parts of trapezius
+https://www.kenhub.com/en/library/anatomy/trapezius-muscle
+Abdominal wall layers and fascicle directions
+https://www.kenhub.com/en/library/anatomy/anterior-abdominal-wall
+Central tendon of rectus femoris and proximal and distal directions of vastus medialis
+https://pmc.ncbi.nlm.nih.gov/articles/PMC9246800/
+https://pubmed.ncbi.nlm.nih.gov/11676697/
+Differences in hamstring architecture
+https://onlinelibrary.wiley.com/doi/full/10.1111/joa.13860
+Tibialis anterior and the medial head of gastrocnemius
+https://pubmed.ncbi.nlm.nih.gov/9416360/

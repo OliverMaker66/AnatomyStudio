@@ -1,0 +1,136 @@
+艺用解剖 · Anatomy Studio
+模型与插图来源
+
+Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0
+Gauthier Kervyn (design, 3D, anatomy)
+https://github.com/Z-Anatomy/Models-of-human-anatomy
+https://creativecommons.org/licenses/by-sa/4.0/
+
+BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan
+Kousaku Okubo (original model)
+https://dbarchive.biosciencedbc.jp/en/bodyparts3d/
+https://creativecommons.org/licenses/by-sa/2.1/jp/
+
+上游列出的参考素材另包括 University of Dundee, CAHID 的
+Cranial Nerves and Foramina（CC BY 4.0）。
+https://creativecommons.org/licenses/by/4.0/
+
+本站从 Z-Anatomy 的 Startup.blend 中提取成人男性骨骼、肌肉及部分软骨和肌腱。
+改动包括网格简化、局部剖示、顶点量化、环境遮蔽烘焙、重新着色、程序化肌理和部位分组。
+肌肉表面依据配准后的站姿和肩膝动作重新采样环境遮蔽，斜方肌及三角肌分束交界处另做局部着色平滑。
+抬臂时校正胸大肌分部、肌腱及肩前缘的相对运动。坐姿时调整臀肌、髂胫束、缝匠肌与近端腘绳肌的走行，并限制臀部在坐垫上的形变。
+部分筋膜已略去，并在腹直肌前方切开部分腹斜肌腱膜。局部视图中会调整双侧肢体的间距。
+模型、由模型渲染的缩略图和导出图按 CC BY-SA 4.0 共享。再次分享时请保留署名、来源、许可和修改说明。
+肌纤维纹理是绘画示意。图谱仅供造型学习，结构名称与标注位置未经医学审校。
+
+肩胛运动姿势修形
+assets/shoulder-sculpt.bin、assets/axillary-fold.bin、assets/shoulder-relief.bin 和 assets/shoulder-fit.bin 由上述 Z-Anatomy / BodyParts3D 网格改编，按 CC BY-SA 4.0 共享。按抬臂方向与角度调整肩带、胸背及上臂肌肉的轮廓和层间接触。
+
+肩部表面接触
+assets/shoulder-surface.bin 由上述 Z-Anatomy / BodyParts3D 网格改编，按 CC BY-SA 4.0 共享。加入肌肉分区间滑动、接触和间距校正的离线位移。
+
+Three.js r180 与 OrbitControls
+https://threejs.org/
+MIT license, see ./vendor/THREE-LICENSE.txt
+
+膝盖和肩胛的肌间滑动
+assets/glide-knee.bin、assets/knee-flexors.bin 和 assets/glide-shoulder.bin 由上述 Z-Anatomy / BodyParts3D 网格改编，按 CC BY-SA 4.0 共享。
+屈膝时离线调整六个屈肌分部的路径和髂胫束后缘的滑动，保留附着区。在原有主动应力形变上，使用 libigl 进行局部保形和表面距离计算，并加入邻近分部间隙、体积、骨面接触及三角面朝向校正。
+https://libigl.github.io/python-bindings/
+
+膝关节囊和深层筋膜
+assets/knee-layers.bin 从同一 Z-Anatomy / BodyParts3D 图谱提取，改编后按 CC BY-SA 4.0 共享。依据关节囊边界和骨面重建外层纤维囊，截取膝周阔筋膜、小腿筋膜及腘筋膜。纤维囊不含关节内滑膜返折。筋膜作半透明显示。运动和附着是图示近似。
+assets/knee-coupled.bin 由上述 Z-Anatomy / BodyParts3D 网格改编，按 CC BY-SA 4.0 共享。包含肌肉、肌腱、髂胫束、关节囊和深层筋膜共同求解后的表面位移。
+https://pmc.ncbi.nlm.nih.gov/articles/PMC8834464/
+https://journals.sagepub.com/doi/10.1177/2325967118799970
+
+手腕旋转示意
+assets/wrist-fields.bin 与 wrist-fields.js 从上述 Z-Anatomy / BodyParts3D 的尺骨和桡骨生成，按 CC BY-SA 4.0 共享。
+assets/wrist-quadratus.bin 和 assets/wrist-forearm.bin 由同一图谱的肌肉与骨骼改编，按 CC BY-SA 4.0 共享。旋前方肌采用离线被动有限元解算，六个屈肌分部使用掌侧滑动修正。另有 13 个前臂分部以共用四面体网格、肌间接触、骨面距离和体积约束离线求解。其余路径使用旋转权重、骨面距离、边长和体积校正。旋转轴、附着及材料参数为教学近似。
+离线几何计算使用 libigl 2.6.3 的 Python 绑定。网页只分发计算出的形变数据。
+https://libigl.github.io/python-bindings/
+https://libigl.github.io/tutorial/#as-rigid-as-possible
+近侧桡尺关节及旋转肌群
+https://www.ncbi.nlm.nih.gov/books/NBK551614/
+前臂骨与肌肉附着
+https://www.ncbi.nlm.nih.gov/books/NBK545260/
+远侧桡尺关节的解剖和运动
+https://pmc.ncbi.nlm.nih.gov/articles/PMC6032773/
+前臂旋转运动学
+https://pubmed.ncbi.nlm.nih.gov/36524290/
+
+肩胛骨运动示意
+使用上述模型的骨骼层和自定义运动约束。参考视频未打包进网站。
+Ludewig et al. Motion of the Shoulder Complex During Multiplanar Humeral Elevation
+https://pmc.ncbi.nlm.nih.gov/articles/PMC2657311/
+肩带曲线参考 SPARTACUS 肩关节运动学数据集第 11 组的平均角度
+https://github.com/Spartacus-shoulder-kinematics-dataset/shoulder-kinematics
+Aliaj et al. Beyond Euler/Cardan analysis: True glenohumeral axial rotation during arm elevation and rotation
+https://www.sciencedirect.com/science/article/pii/S0966636221001776
+assets/shoulder-contact.js 为上述图谱网格生成的接触采样与距离场，沿用 CC BY-SA 4.0。
+Stanford Medicine 25, Shoulder Exam
+https://stanfordmedicine25.stanford.edu/the25/shoulder.html
+
+肩部肌肉图层
+assets/muscle-rig.bin 和 assets/muscle-rig.json 由上述 Z-Anatomy 图谱（含 BodyParts3D）生成，包含附着权重、骨面修正和距离场，沿用 CC BY-SA 4.0。
+https://creativecommons.org/licenses/by-sa/4.0/
+肩胛骨、肩袖及肩胛周围肌解剖与功能参考
+https://www.ncbi.nlm.nih.gov/books/NBK538319/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC6251069/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC6849087/
+https://pubmed.ncbi.nlm.nih.gov/30737019/
+
+背阔肌与肩胛下角的相对位置
+Paksoy et al. The latissimus dorsi creates a dynamic track for the inferior angle of the scapula during arm abduction in humans (2024)
+https://doi.org/10.1186/s13018-024-04659-2
+形变算法参考
+https://matthias-research.github.io/pages/publications/PBDTutorial2017-CourseNotes.pdf
+https://github.com/InteractiveComputerGraphics/PositionBasedDynamics
+https://www.sidefx.com/docs/houdini/muscles/overviewvellum
+
+膝关节与共用图谱
+assets/knee-fields.bin、assets/knee-fields.json 和 assets/knee-track.js 由上述 Z-Anatomy 图谱（含 BodyParts3D）生成。包含骨面距离场、局部附着修正和本图谱的估算运动轨迹，沿用 CC BY-SA 4.0。
+https://creativecommons.org/licenses/by-sa/4.0/
+非负重时的胫股关节运动与髌股关节生物力学参考
+https://www.sciencedirect.com/science/article/abs/pii/S0021929007001066
+https://pmc.ncbi.nlm.nih.gov/articles/PMC5095937/
+
+开源模拟与计算参考
+OpenSim 4.6 在构建目录中离线运行，网页读取计算所得的总路径长度，不分发 OpenSim 可执行文件或 .osim 模型。
+Seth et al. OpenSim: Simulating musculoskeletal dynamics and neuromuscular control to study human and animal movement (2018).
+https://doi.org/10.1371/journal.pcbi.1006223
+https://github.com/opensim-org/opensim-core
+https://pypi.org/project/opensim/4.6/
+assets/knee-paths.js 由 RajagopalLaiUhlrich2023.osim 的右侧跨膝肌肉计算而来。参考姿势为髋屈曲 90°、踝中立，膝屈曲 0° 到 120°。模型作者及运动学修改见以下文献。
+https://github.com/opensim-org/opensim-models/tree/master/Models/Rajagopal
+Rajagopal et al. (2016) https://doi.org/10.1109/TBME.2016.2586891
+Lai, Arnold and Wakeling (2017) https://doi.org/10.1007/s10439-017-1920-7
+Uhlrich et al. (2022) https://doi.org/10.1038/s41598-022-13386-9
+股四头肌腱的解剖与腓肠肌肌束、肌腱长度变化
+https://www.ncbi.nlm.nih.gov/books/NBK513334/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC2290150/
+
+vendor/xpbd.js 改编自 PositionBasedDynamics 的 XPBD 距离约束，增加了双侧应变范围、固定端和按姿势重置。原项目采用 MIT 许可，全文见 vendor/PositionBasedDynamics-LICENSE.txt。
+Copyright (c) 2015-present, PositionBasedDynamics contributors
+https://github.com/InteractiveComputerGraphics/PositionBasedDynamics/blob/master/PositionBasedDynamics/XPBD.cpp
+
+肌束走向与肌腱过渡
+表面纹理以站姿材料坐标随网格变形。扇形、羽状、环形等根据分部与本图谱位置近似绘制，其他长肌按几何中心线估计。示意图中的线条间距、根数与角度不代表个体实测值。显示纹理不参与主动应力求解。
+
+胸大肌的分部及肌腱排列
+https://pubmed.ncbi.nlm.nih.gov/19291757/
+三角肌的解剖分区
+https://pmc.ncbi.nlm.nih.gov/articles/PMC3042752/
+背阔肌的区域结构
+https://pmc.ncbi.nlm.nih.gov/articles/PMC3724205/
+斜方肌的三部分
+https://www.kenhub.com/en/library/anatomy/trapezius-muscle
+腹壁分层与肌束方向
+https://www.kenhub.com/en/library/anatomy/anterior-abdominal-wall
+股直肌中央腱与股内侧肌近、远端走向
+https://pmc.ncbi.nlm.nih.gov/articles/PMC9246800/
+https://pubmed.ncbi.nlm.nih.gov/11676697/
+腘绳肌的结构差异
+https://onlinelibrary.wiley.com/doi/full/10.1111/joa.13860
+胫骨前肌与腓肠肌内侧头
+https://pubmed.ncbi.nlm.nih.gov/9416360/

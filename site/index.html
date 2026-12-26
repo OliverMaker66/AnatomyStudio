@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>艺用解剖 · Anatomy Studio</title>
+<link rel="icon" href="./assets/logo.svg">
+<link rel="stylesheet" href="./studio.css">
+<link rel="stylesheet" href="./motion.css">
+<link rel="stylesheet" href="./field.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<header>
+  <div class="brand"><img src="./assets/logo.svg" alt=""><h1>艺用解剖</h1></div>
+  <nav class="modes" aria-label="工作区">
+    <button class="cycle" data-cycle="-1" aria-label="上一个工作区" aria-keyshortcuts="Q" title="上一个工作区 (Q)">Q</button>
+    <button id="exitMotion" data-icon="atlas" aria-pressed="true" title="回到默认站姿图谱">解剖图谱</button>
+    <button data-joint="shoulder" data-icon="joint" aria-pressed="false">肩胛运动</button>
+    <button data-joint="knee" data-icon="knee" aria-pressed="false">膝盖运动</button>
+    <button data-joint="wrist" data-icon="wrist" aria-pressed="false" title="前臂旋前与旋后">手腕旋转</button>
+    <button class="cycle" data-cycle="1" aria-label="下一个工作区" aria-keyshortcuts="E" title="下一个工作区 (E)">E</button>
+  </nav>
+  <div class="actions">
+    <button id="help" aria-label="使用帮助" data-icon="help" title="使用帮助"><span>使用帮助</span></button>
+    <div id="language" role="group" aria-label="语言">
+      <button type="button" data-lang="zh-CN" lang="zh-CN" aria-label="中文" title="中文" aria-pressed="true">中</button>
+      <button type="button" data-lang="en" lang="en" aria-label="English" title="English" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+<div id="workspace">
+  <button id="scrim" aria-label="关闭侧栏" tabindex="-1"></button>
+  <aside id="sidebar" aria-label="模型设置">
+    <div class="settings">
+      <div class="heading"><h2>解剖图层</h2><button id="fold" aria-label="收起侧栏" title="收起侧栏" data-icon="panel"></button></div>
+      <div class="render-choice">
+        <span>肌肉显示</span>
+        <div class="segment" role="group" aria-label="肌肉显示">
+          <button data-mode="bone" aria-pressed="false" title="只显示骨骼">关闭</button>
+          <button data-mode="ghost" aria-pressed="false" title="透过肌肉查看骨骼">半透</button>
+          <button data-mode="muscle" aria-pressed="false">开启</button>
+          <button data-mode="split" aria-pressed="true" title="人体右半侧显示肌肉，左半侧显示骨骼">对照</button>
+        </div>
+      </div>
+      <div class="render-choice">
+        <span>渲染模式</span>
+        <div class="segment" role="group" aria-label="渲染模式">
+          <button data-render="real" aria-pressed="true">写实</button>
+          <button data-render="sketch" aria-pressed="false" title="彩色解剖素描">素描</button>
+          <button data-render="line" aria-pressed="false" title="肌群平涂与轮廓线">扁平</button>
+        </div>
+      </div>
+    </div>
+    <div id="browse">
+      <h2>身体部位</h2>
+      <nav id="regions" aria-label="身体部位"></nav>
+    </div>
+  <section id="control" class="motion-only">
+    <div class="control-head"><b id="jointTitle">肩部控制</b>
+      <button id="neutral" title="手臂下垂，旋转归零" aria-label="动作归零" data-icon="reset"></button></div>
+    <div id="framing" class="segment" role="group" aria-label="镜头范围" hidden>
+      <button data-frame="close">关节特写</button><button data-frame="all">全身</button>
+    </div>
+    <div id="sides" class="segment">
+      <button data-side="l">左肩</button><button data-side="both" aria-pressed="true">双肩</button><button data-side="r">右肩</button>
+    </div>
+    <div id="kneeLayers" role="group" aria-label="膝周组织" hidden>
+      <label><input type="checkbox" data-cover="capsule" checked><span>关节囊</span></label>
+      <label><input type="checkbox" data-cover="fascia" checked><span>深层筋膜</span></label>
+    </div>
+    <div id="motions" class="segment">
+      <button data-motion="front" aria-pressed="true">前举</button>
+      <button data-motion="side">侧举</button>
+      <button data-motion="free">自由</button>
+    </div>
+    <div id="wristPanel" hidden>
+      <div class="rotation-value"><b id="rotationName">中立位</b><output id="rotationAngle">0°</output></div>
+      <canvas id="rotationDial" width="480" height="270" tabindex="0" role="slider" aria-label="拖动桡骨调整前臂旋转" aria-valuemin="-80" aria-valuemax="80"></canvas>
+      <div class="knee-step"><button id="towardSupination" aria-label="向旋后调整一度">−</button><label>角度 <input id="rotation" min="-80" max="80" type="number" value="0" aria-label="前臂旋转角度">°</label><button id="towardPronation" aria-label="向旋前调整一度">+</button></div>
+      <div class="rotator-list">
+        <span>旋前</span><button data-rotator="teres">旋前圆肌</button><button data-rotator="square">旋前方肌</button>
+        <span>旋后</span><button data-rotator="supinator">旋后肌</button><button data-rotator="biceps">肱二头肌</button>
+      </div>
+      <p id="wristHint"></p>
+    </div>
+    <div class="metrics">
+      <div><span id="angleTitle">上臂前举</span><output id="angle">0°</output></div>
+      <div title="按肩胛冈方向计算，相对手臂下垂时的变化量"><span id="scapLabel">肩胛上回旋</span><output id="upward">0°</output></div>
+    </div>
+    <div id="clavicleAngles" title="相对手臂下垂位，锁骨向上抬起与绕长轴向后旋转的角度">
+      <span>锁骨上提 <b id="lift">0°</b></span><span>后旋 <b id="spinAngle">0°</b></span>
+    </div>
+    <hr>
+    <div id="kneeDiagram" hidden>
+      <canvas id="hinge" width="440" height="350" role="slider" tabindex="0" aria-label="拖动小腿屈伸" aria-valuemin="0" aria-valuemax="120"></canvas>
+      <div class="knee-step"><button id="less" aria-label="屈膝减少一度">−</button><label>屈膝 <input id="flexion" min="0" max="120" type="number" value="0" aria-label="屈膝角度">°</label><button id="more" aria-label="屈膝增加一度">+</button></div>
+      <small>坐姿屈伸 · 髋屈曲 90°</small>
+    </div>
+    <div id="globe-wrap">
+      <canvas width="480" height="408" id="globe" tabindex="0" role="application" aria-label="肱骨控制球，左右改变方向，上下改变抬臂高度，也可用方向键调整"></canvas>
+      <div id="planeText"><span id="direction">前举方向</span><span id="basis" title="肩带曲线的依据，详见使用帮助">模型估算段</span></div>
+    </div>
+    <div id="axes" role="group" aria-label="控制球分轴微调">
+      <div class="axis" data-axis="x" title="X 方向角，0° 为正侧方，90° 为正前方">
+        <label for="xAxis">X <span>方向</span></label>
+        <input id="xAxis" type="range" min="0" max="90" value="90" step="1" aria-label="X 抬臂方向">
+        <div class="stepper">
+          <button data-step="-1" aria-label="X 减少一度">−</button>
+          <span><input id="xDegrees" type="number" value="90" step="1" aria-label="X 方向角度">°</span>
+          <button data-step="1" aria-label="X 增加一度">+</button>
+        </div>
+      </div>
+      <div class="axis" data-axis="y" title="Y 抬臂角，0° 下垂，90° 平举，180° 过顶">
+        <label for="yAxis">Y <span>抬高</span></label>
+        <input id="yAxis" type="range" min="0" max="180" value="0" step="1" aria-label="Y 抬臂高度">
+        <div class="stepper">
+          <button data-step="-1" aria-label="Y 减少一度">−</button>
+          <span><input id="yDegrees" type="number" value="0" step="1" aria-label="Y 抬臂角度">°</span>
+          <button data-step="1" aria-label="Y 增加一度">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="roll-block" hidden>
+      <label for="roll"><span id="rollTitle">胫骨旋转微调</span> <output id="rollValue">0°</output></label>
+      <input type="range" id="roll" min="-50" max="55" value="0">
+      <div class="range-ends"><span>内旋</span><button id="zeroRoll">复位</button><span>外旋</span></div>
+    </div>
+  </section>
+  </aside>
+<main>
+  <div class="quick">
+    <button class="paper" id="unfold" aria-label="展开侧栏" aria-controls="sidebar" title="展开侧栏" data-icon="panel"><span id="currentArea">全身</span></button>
+    <button class="paper" id="search" data-icon="search" aria-haspopup="dialog" aria-label="全局搜索"><span id="searchText">全局搜索</span><kbd>/</kbd></button>
+    <button class="paper" id="limbSide" data-icon="swap" hidden><span></span></button>
+    <button class="paper" id="inFrame" aria-haspopup="dialog" hidden title="列出视野内的肌肉，包括被遮挡的分部"></button>
+  </div>
+  <div id="stage" class="grid">
+    <div id="shadow"></div>
+    <canvas id="model" aria-label="交互式人体模型，拖动旋转，右键平移，滚轮缩放"></canvas>
+    <canvas class="motion-only" id="trace" aria-hidden="true"></canvas>
+    <button class="motion-only" id="handle" aria-label="拖动关节" hidden></button>
+    <svg id="lines" aria-hidden="true"></svg>
+    <div id="labels"></div>
+  </div>
+  <section class="motion-only" id="motionUI" aria-label="运动演示">
+  <section class="paper" id="tissueInfo" aria-label="当前肌肉" hidden>
+    <div class="tissue-title"><b id="focusName"></b><button id="clearTissue" data-icon="close" aria-label="退出单肌观察"></button></div>
+    <div id="attachment" hidden></div>
+    <button id="pins" type="button" aria-pressed="false" hidden title="标出模型固定在骨骼或筋膜上的区域。可旋转观察肌肉深面。"><span>附着区</span><i></i>起点<i></i>止点</button>
+    <div id="pathStudy" hidden title="髋屈曲 90°、踝中立位，按默认旋转计算。虚线标记伸膝起点。">
+      <span><b>OpenSim</b> 肌肉–肌腱路径</span>
+      <svg viewBox="0 0 104 33" aria-hidden="true">
+        <path id="pathBase" stroke="#c0b6a8" stroke-dasharray="3 3"/>
+        <path id="pathCurve" fill="none" stroke="currentColor" stroke-width="1.7"/>
+        <circle id="pathDot" r="3.6" fill="currentColor" stroke="#fff" stroke-width="1.1"/>
+      </svg>
+      <span class="change"><strong id="pathDelta"></strong><small>相对伸直位</small></span>
+    </div>
+    <div id="pathNote" hidden>已手动旋转胫骨，旋转复位后显示 OpenSim 参考曲线</div>
+  </section>
+  <div id="muscleName" hidden></div>
+  <div id="key"><span>肩胛骨</span><span>肱骨</span><span>锁骨</span></div>
+  <div id="player" class="paper">
+    <span id="wristReadout" aria-hidden="true"></span>
+    <button id="play" aria-label="播放" data-icon="play" title="播放 / 暂停（空格）"></button>
+    <div id="scrub"><input id="elevation" aria-label="抬臂角度" type="range" min="0" max="180" value="0" step="1"><div id="ticks"></div></div>
+    <button id="speed" aria-label="调整播放速度">1×</button>
+    <button id="sequence" title="每轮播放结束后切换视角" aria-pressed="false">自动切镜</button>
+  </div>
+  </section>
+
+  <aside class="tools" aria-label="视图工具">
+    <div class="paper">
+      <button id="boneTags" data-label-kind="bone" data-icon="bone" aria-pressed="true" aria-label="显示骨骼名"></button>
+      <button id="tags" data-label-kind="muscle" data-icon="tag" aria-pressed="true" aria-label="显示肌肉名"></button>
+      <button id="boneColor" aria-label="骨骼、肌肉上色" title="骨骼、肌肉上色" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="7.5" r="5" opacity=".95"/><circle cx="7" cy="15.5" r="5" opacity=".5"/><circle cx="17" cy="15.5" r="5" opacity=".72"/></svg></button>
+    </div>
+    </aside>
+  <div id="tips"><span data-icon="drag">拖动旋转</span><span data-icon="wheel">滚轮缩放</span><span data-icon="pan">右键平移</span></div>
+  <nav class="paper" id="views" aria-label="标准视角">
+    <button data-icon="left" aria-label="上一个视角" id="prev"></button>
+    <button data-view="0" aria-pressed="true">正面</button>
+    <button data-view="1">左侧</button>
+    <button data-view="2">背面</button>
+    <button data-view="3">右侧</button>
+    <button data-view="oblique" aria-pressed="false">斜侧</button>
+    <button data-icon="right" aria-label="下一个视角" id="next"></button>
+  </nav>
+  <button class="paper" id="save" aria-label="保存图片" data-icon="camera" title="保存当前画面为 PNG"><span>保存图片</span></button>
+  <div id="compass" aria-label="三维方向">
+    <div id="cube"><button data-face="0">前</button><button data-face="1">左</button><button data-face="2">后</button><button data-face="3">右</button><button data-face="4">上</button><button data-face="5">下</button></div>
+  </div>
+  <section id="info" class="paper" hidden>
+    <button id="close" aria-label="关闭详情" data-icon="close"></button>
+    <small id="kind"></small><h2 id="name"></h2><p id="note"></p>
+    <div><button id="focusPart" data-icon="focus">聚焦</button><button id="solo" data-icon="box">单独查看</button></div>
+    <button id="studyPart" class="study-link" hidden></button>
+  </section>
+  <div id="toast" role="status" hidden></div>
+</main>
+  <div id="loading" role="status"><label>正在加载人体模型<progress></progress></label></div>
+  <div id="motionStatus" role="status" hidden></div>
+</div>
+<dialog id="finder" aria-label="全局搜索">
+  <div class="query" data-icon="search">
+    <input id="query" type="search" placeholder="输入中文或英文名称" aria-label="结构名称" autocomplete="off" autofocus>
+    <button id="cancelSearch" data-icon="close" aria-label="关闭搜索"></button>
+  </div>
+  <div id="results" aria-label="搜索结果"></div>
+</dialog>
+<dialog id="guide">
+  <button data-icon="close" id="dismiss" aria-label="关闭帮助"></button>
+  <section id="motionHelp" hidden>
+  <div id="wristHelp" hidden>
+    <h2>手腕旋转 · 前臂旋前与旋后</h2>
+    <p>默认特写右手腕，双臂保持图谱的自然下垂姿势。点「旋后」看掌面朝前，桡尺骨近乎平行。经过中立位，拇指转向前方。到「旋前」时，桡骨从尺骨前方斜跨过去，手背转向前方。</p>
+    <dl>
+      <dt>看骨点</dt><dd>关闭肌肉并开启上色。桡骨头在肘外侧自转，远端带着腕骨和手绕尺骨头摆动。虚线连接两个轴心，弧线记录桡骨茎突附近的轨迹。注意拇指侧的轮廓变化。</dd>
+      <dt>看肌肉</dt><dd>在侧栏点肌名查看起止和作用。旋前圆肌斜跨肘窝，旋前方肌横卧在腕上方的深层。旋后肌包绕近端桡骨，肱二头肌腱止于桡骨粗隆。退出单肌观察，开启肌肉，比较肱桡肌和前臂屈伸肌群的外形。</dd>
+      <dt>角度</dt><dd>拖动示意盘或进度条，负值表示旋后，正值表示旋前。角度以旋转中立位为零。示意盘按动作方向展开，左右手共用同一刻度。点复位回到中立位。</dd>
+      <dt>观察范围</dt><dd>选择左手、右手或双手，镜头跟随选定的手腕。点「全身」或按 R 拉远，再点「关节特写」或顶部的「手腕旋转」重新对准。腕关节保持图谱原有的屈伸和偏斜角度。</dd>
+    </dl>
+    <p>动作由近、远侧桡尺关节协同完成。模型以尺骨为参照，沿桡骨头至尺骨头附近的固定轴演示两向各 80°。实际轴线会微移。肌肉按附着位置和骨面估算形变，未模拟韧带、三角纤维软骨复合体受力或肌电激活。角度仅供造型观察。</p>
+    <footer>参考　<a href="https://www.ncbi.nlm.nih.gov/books/NBK551614/" target="_blank" rel="noopener">近侧桡尺关节与旋转肌群</a>　<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6032773/" target="_blank" rel="noopener">远侧桡尺关节运动学</a>　<a href="https://pubmed.ncbi.nlm.nih.gov/36524290/" target="_blank" rel="noopener">前臂旋转的四维 CT 研究</a></footer>
+  </div>
+  <div id="kneeHelp" hidden>
+    <h2>膝盖运动</h2>
+    <p>首次进入时，人体坐下，双膝屈曲 90°，镜头对准右膝外侧。切换左右膝时镜头跟随，选择双膝可从斜前方对照。点「全身」或按 R 拉远，点「关节特写」重新对准。点播放先向前伸腿。单膝演示时，另一侧保持屈膝。点控制面板的复位按钮可回到起始姿势。侧面可看橙色髌骨沿股骨滑动。切换到正面或背面，观察膝关节屈伸时小腿的伴随旋转。屈膝时胫骨相对股骨内旋，伸直时反向回旋。</p>
+    <dl>
+      <dt>屈伸</dt><dd>拖动控制区示意图的小腿、底部进度条或直接输入角度。0° 为坐姿伸直位，120° 为本次演示终点。开链表示足部未固定在地面。</dd>
+      <dt>旋转</dt><dd>读数包含自动联动和手动微调。越接近伸直，允许的微调越小。髌骨屈曲表示髌骨相对股骨的屈曲变化。</dd>
+      <dt>肌肉</dt><dd>点击肌肉或用全局搜索查看起止点。选择「半透」，观察股四头肌腱、髌骨和胫骨粗隆的关系。</dd>
+      <dt>路径</dt><dd>单独选择股直肌、半腱肌等 12 个分部，可查看 OpenSim 参考曲线。横向为屈膝 0° 到 120°，纵向为肌肉和肌腱总路径相对伸直位的长度变化。各曲线独立缩放。跖肌、腘肌和髂胫束没有对应数据。</dd>
+    </dl>
+    <p>参考值由 OpenSim 4.6 和 <a href="https://github.com/opensim-org/opensim-models/tree/master/Models/Rajagopal" target="_blank" rel="noopener">RajagopalLaiUhlrich2023 模型</a> 离线计算，髋屈曲 90°，踝保持中立。总路径变化用于引导形变，不能直接换算成肌纤维长度、肌力或激活程度。</p>
+    <p>初始屈膝 90° 时，足底与凳脚齐平。屈伸演示中足部随小腿摆动，未模拟地面接触和承重，深屈时脚尖可能低于凳脚。髌骨滑移与滚滑配比按图谱估算。股四头肌和大腿后侧共 8 个分部加入了主动形变，按慢速悬腿时的重力力矩估算。未模拟半月板、软骨和韧带受力，不能评估个人肌力或活动度。</p>
+    <footer>参考 <a href="https://www.sciencedirect.com/science/article/abs/pii/S0021929007001066" target="_blank" rel="noopener">非负重膝关节磁共振研究</a> 与 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5095937/" target="_blank" rel="noopener">髌股关节生物力学</a>。</footer>
+  </div>
+  <div id="shoulderHelp">  <h2>肩胛骨运动</h2>
+  <p>从背面看，观察橙色肩胛骨的下角怎样沿虚线向外移动。切到侧面看前举，再转到正面观察锁骨。开启「自动切镜」后，每轮依次切换背面、侧面和正面。</p>
+  <dl>
+    <dt>肌肉图层</dt><dd>点选肌肉或通过全局搜索查看单块肌肉和附着位置。再点一次或关闭详情恢复。切换到「半透」观察骨骼与肌肉的位置关系。</dd>
+    <dt>背阔肌</dt><dd>选「侧举」和「背面」，单独观察背阔肌。对比下垂、平举、过顶三个位置。打开半透明，观察肩胛下角怎样在肌腹深面滑动。两者在背面投影中会重叠。</dd>
+    <dt>肌肉模拟</dt><dd>肩胛运动自动使用主动肌力模拟。把肌肉显示切到「开启」，在 90° 暂停观察三角肌，再到 150° 和 180° 看背部肌肉的变化。</dd>
+    <dt>附着区</dt><dd>单肌观察时，开启「附着区」可用青色查看起点，金色查看止点。颜色来自模型的固定顶点，边缘经插值显示。部分附着在深面，需要旋转观察。色块只标示模拟固定区，无法代表个体的真实附着面积。</dd>
+    <dt>估算范围</dt><dd>主动肌力按慢速、空手抬臂估算。17 个分部在预设姿势上做增量有限元计算，肌力不反向驱动骨骼。纤维方向和激活程度均为估计，肌束纹理不表示肌电。抬臂超过 120° 为模型外推，深层和附着区仍可能局部穿插。</dd>
+    <dt>前举</dt><dd>从下垂向前举过头顶，范围为 0° 至 180°。</dd>
+    <dt>侧举</dt><dd>从身体两侧外展，90° 平举，180° 举过头顶。</dd>
+    <dt>控制球</dt><dd>上下拖动调整高度，左右拖动选择方向。自由模式也可拖动肘部圆点。青色弧线表示向前 40°。肱骨随抬臂自然旋转。</dd>
+    <dt>分轴微调</dt><dd>X 从正侧方 0° 调到正前方 90°。Y 控制抬臂高度，90° 为平举。可拖滑条、输入整度数或点加减。选中控制球后方向键每次移动 1°，按住 Shift 每次移动 5°。单独调整时，另一轴保持不变。</dd>
+    <dt>观察</dt><dd>拖动画布转动视角，滚轮缩放，右键平移。双指可缩放或平移。</dd>
+    <dt>播放</dt><dd>空格播放或暂停，拖动进度条逐度观察。点击刻度可定位角度。自由模式沿选定方向往返。</dd>
+  </dl>
+  <h3>怎样读角度</h3>
+  <p>锁骨上提表示锁骨外端向上抬起，后旋表示锁骨绕自身长轴向后转动，均相对手臂下垂位。试着固定 X 为 40°，把 Y 从 30° 调到 120°，观察锁骨后旋和肩胛上回旋的变化。</p>
+  <p>上臂角度以躯干为参照。肩胛回旋读数表示肩胛冈从手臂下垂位开始的倾角变化。两个读数都来自当前模型，不能直接相减来计算盂肱关节角度。</p>
+  <p><b>研究参考段</b>指侧举、向前约 40° 的肩胛平面抬举及前举的 30° 至 120°。肩胛骨与锁骨的联动参考受试者平均曲线，并按本模型调整。其余角度和方向为<b>模型估算段</b>。</p>
+  <p>手动旋转、骨面间距和活动边界均为造型示意。模型固定胸廓，未模拟胸椎伸展、肌肉和韧带限制。180° 是演示终点，不能用于评估个人活动度。</p>
+  <footer>运动参考　<a href="https://pubmed.ncbi.nlm.nih.gov/19181982/" target="_blank" rel="noopener">Ludewig 等 · 肩带联动</a>　<a href="https://www.sciencedirect.com/science/article/pii/S0966636221001776" target="_blank" rel="noopener">Aliaj 等 · 肱骨自转</a>。模型改编自 Z-Anatomy / BodyParts3D，<a href="./credits.txt" target="_blank">CC BY-SA 4.0 与制作说明</a>。</footer>
+</div></section>
+  <section id="atlasHelp"><h2>使用帮助</h2>
+  <p>上肢、手部、下肢和足部每次显示一侧。点搜索旁的双箭头切换左右，按钮上显示的是当前部位。底部的视角按钮只改变观察方向。</p>
+  <p>图谱始终显示默认站姿。肩胛、膝盖和手腕各自记住角度与侧别，动作只在当前案例中显示。只有「膝盖运动」使用坐姿和凳子。</p>
+  <p>默认显示全身正面。右侧的骨头图标控制骨骼名，标签图标控制肌肉名。放大后会逐步标出可见的肌肉分部。点「视野肌肉」可检索当前画面范围内的肌肉，包括被遮挡的肌肉。按 / 搜索结构，按回车定位首项。也可以在侧栏选择身体部位，再调节肌肉显示。对照模式保留人体右半侧的肌肉，另一侧显示骨骼。正面看时，人体右侧在画面左边。</p>
+  <dl>
+    <dt>切换页面</dt><dd>用 Q 和 E 在图谱、肩胛、膝盖和手腕之间切换。点画布或操作控件可跳过过渡。</dd>
+    <dt>旋转</dt><dd>鼠标左键拖动，或单指滑动</dd>
+    <dt>平移</dt><dd>鼠标右键拖动，或双指平移</dd>
+    <dt>缩放</dt><dd>滚动滚轮，或双指捏合</dd>
+    <dt>观察结构</dt><dd>点击模型或标注，聚焦或单独查看</dd>
+    <dt>重置视角</dt><dd>按 R 回到当前部位正面</dd>
+    <dt>保存图片</dt><dd>下载浅色背景的 PNG 图片，保留当前模型和可见标注</dd>
+  </dl>
+  <p>肌肉视图保留骨骼支撑。部分筋膜和腹部腱膜已移除，以显示下方肌群。肌理和光影用于辅助观察体块，适合绘画参考。</p>
+  <footer>模型由 <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy" target="_blank" rel="noopener">Z-Anatomy</a>（Gauthier Kervyn）及 BodyParts3D（Kousaku Okubo）改编，按 <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> 共享。<a href="./credits.txt" target="_blank">制作说明</a></footer>
+</section>
+  <section id="sharedHelp">
+    <h3>视角与显示</h3>
+    <p>右上角可切换中文和英文。界面、结构标注和导出图片使用同一种语言，搜索始终支持中英文。</p>
+    <p>底部切换视角，滚轮或双指捏合缩放，按 R 重置。右侧从上到下依次控制骨骼名、肌肉名和上色。关闭上色可查看原材质或单色描线。</p>
+    <p>左侧可选写实、素描或扁平。各页共用渲染模式和肌肉显示，骨骼作为支撑始终保留。保存图片时保留当前风格。</p>
+    <p>按 / 全局搜索。在运动页选择标有「当前动作」的结构可直接观察，其余结构会转到站姿图谱定位。运动时，骨骼名和肌肉名跟随各自的开关。虚线和空心圆标出被遮挡的骨骼。骨骼名开关也控制上色图例。两个名称开关都关闭时隐藏轨迹。</p>
+  </section>
+</dialog>
+<script type="module" src="./app.js"></script>
+</body></html>

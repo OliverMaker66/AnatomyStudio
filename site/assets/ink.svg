@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 96" preserveAspectRatio="none">
+ <filter id="fray" x="-5%" y="-10%" width="110%" height="120%">
+   <feTurbulence type="fractalNoise" baseFrequency=".092 .41" numOctaves="3" seed="27" result="noise"/>
+   <feDisplacementMap in="SourceGraphic" in2="noise" scale="12" xChannelSelector="R" yChannelSelector="B"/>
+ </filter>
+ <g filter="url(#fray)" fill="white">
+   <path d="M17 9 143 7 92 5 300 5 349 4 331 11 352 10 340 15 348 18 342 24 351 27 345 36 354 37 345 41 352 44 347 47 351 54 340 61 351 62 341 67 347 71 331 74 351 75 334 80 354 81 301 85 342 87 28 90 7 88 23 85 5 83 18 79 10 77 13 70 6 68 14 60 9 58 15 53 6 50 10 40 4 33 15 32 9 27 17 25 7 20 23 18 11 14 38 12Z"/>
+   <path d="M4 8 170 3 116 7ZM29 92 321 88 253 93ZM315 13 359 8 339 14ZM0 70 44 68 6 73Z"/>
+ </g>
+</svg>

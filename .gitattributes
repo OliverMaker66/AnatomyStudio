@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.pack binary
+*.jpg binary
+*.webp binary
+site/vendor/** linguist-vendored
+site/assets/manifest.js linguist-generated
